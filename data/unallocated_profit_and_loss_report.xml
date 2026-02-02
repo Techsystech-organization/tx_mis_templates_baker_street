@@ -1,0 +1,72 @@
+<odoo>
+    <record id="report_unallocated_profit_and_loss" model="mis.report">
+        <field name="name">Profit/Loss</field>
+        <field name="description">Profit or Loss Report</field>
+    </record>
+
+    <record id="kpi_income" model="mis.report.kpi">
+        <field name="report_id" ref="report_unallocated_profit_and_loss" />
+        <field name="name">income_prev_yr_cum</field>
+        <field name="description">Income (Prev. Years Cumulated)</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="kpi_expr_income" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_income" />
+        <field name="name">-balu[('account_type', 'in', ('income_other', 'income',))][]</field>
+    </record>
+
+    <record id="kpi_cost_of_revenue_prev_yr_cum" model="mis.report.kpi">
+        <field name="report_id" ref="report_unallocated_profit_and_loss" />
+        <field name="name">cost_of_revenue_prev_yr_cum</field>
+        <field name="description">Cost of Revenue (prev. Years Cumulation)</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="kpi_expr_cost_of_revenue_prev_yr_cum" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cost_of_revenue_prev_yr_cum" />
+        <field name="name">balu[('account_type', '=', 'expense_direct_cost')]</field>
+    </record>
+
+    <record id="kpi_expense_prev_yr_cum" model="mis.report.kpi">
+        <field name="report_id" ref="report_unallocated_profit_and_loss" />
+        <field name="name">expense_prev_yr_cum</field>
+        <field name="description">Expense (Prev. Years Cumulation)</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="kpi_expr_expense_prev_yr_cum" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_expense_prev_yr_cum" />
+        <field name="name">balu[('account_type', 'in', ('expense_depreciation', 'expense'))][]</field>
+    </record>
+
+    <record id="kpi_pl_prev_yr_cum" model="mis.report.kpi">
+        <field name="report_id" ref="report_unallocated_profit_and_loss" />
+        <field name="name">pl_prev_yr_cum</field>
+        <field name="description">Profit or loss (Prev. Years Cumulation)</field>
+        <field name="sequence">4</field>
+    </record>
+    <record id="kpi_expr_pl_prev_yr_cum" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_pl_prev_yr_cum" />
+        <field name="name">income_prev_yr_cum - cost_of_revenue_prev_yr_cum - expense_prev_yr_cum</field>
+    </record>
+
+    <record id="kpi_retained_earnings_prev_yr_cum" model="mis.report.kpi">
+        <field name="report_id" ref="report_unallocated_profit_and_loss" />
+        <field name="name">retained_earnings_prev_yr_cum</field>
+        <field name="description">Retained Earnings (Prev. Years Cumulation)</field>
+        <field name="sequence">5</field>
+    </record>
+    <record id="kpi_expr_retained_earnings_prev_yr_cum" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_retained_earnings_prev_yr_cum" />
+        <field name="name">bali[('account_type', '=', 'equity_unaffected')][]</field>
+    </record>
+
+    <record id="kpi_undistributed_profit_prev_yr_cum" model="mis.report.kpi">
+        <field name="report_id" ref="report_unallocated_profit_and_loss" />
+        <field name="name">undistributed_profit_loss_prev_yr_cum</field>
+        <field name="description">Undistributed Profit/Loss (Prev. Years Cumulation)</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="kpi_expr_undistributed_profit_prev_yr_cum" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_undistributed_profit_prev_yr_cum" />
+        <field name="name">pl_prev_yr_cum - retained_earnings_prev_yr_cum</field>
+    </record>
+</odoo>

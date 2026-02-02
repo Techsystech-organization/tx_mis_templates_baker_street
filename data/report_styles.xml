@@ -1,0 +1,65 @@
+<odoo>
+    <record id="main_header_style" model="mis.report.style">
+        <field name="name">Main Header Style</field>
+        <field name="dp_inherit" eval="False"/>
+        <field name="dp">2</field>
+        <field name="prefix_inherit" eval="False"/>
+        <field name="prefix">$</field>
+        <field name="indent_level_inherit" eval="False"/>
+        <field name="indent_level">0</field>
+        <field name="font_weight_inherit" eval="False"/>
+        <field name="font_weight">bold</field>
+        <field name="font_size_inherit" eval="False"/>
+        <field name="font_size">large</field>
+        <field name="color_inherit" eval="False"/>
+        <field name="color">#ffffff</field>
+        <field name="background_color_inherit" eval="False"/>
+        <field name="background_color">#264264</field>
+    </record>
+    <record id="secondary_header_style" model="mis.report.style">
+        <field name="name">Secondary Header Style</field>
+        <field name="dp_inherit" eval="False"/>
+        <field name="dp">2</field>
+        <field name="prefix_inherit" eval="False"/>
+        <field name="prefix">$</field>
+        <field name="indent_level_inherit" eval="False"/>
+        <field name="indent_level">1</field>
+        <field name="font_weight_inherit" eval="False"/>
+        <field name="font_weight">bold</field>
+        <field name="font_size_inherit" eval="False"/>
+        <field name="font_size">medium</field>
+        <field name="color_inherit" eval="True"/>
+        <field name="background_color_inherit" eval="True"/>
+    </record>
+    <record id="expanded_account_type_header_style" model="mis.report.style">
+        <field name="name">Expanded Account Type Header Style</field>
+        <field name="dp_inherit" eval="False"/>
+        <field name="dp">2</field>
+        <field name="prefix_inherit" eval="False"/>
+        <field name="prefix">$</field>
+        <field name="indent_level_inherit" eval="False"/>
+        <field name="indent_level">2</field>
+        <field name="font_weight_inherit" eval="False"/>
+        <field name="font_weight">bold</field>
+        <field name="font_size_inherit" eval="False"/>
+        <field name="font_size">small</field>
+        <field name="color_inherit" eval="False"/>
+        <field name="color">#ffffff</field>
+        <field name="background_color_inherit" eval="False"/>
+        <field name="background_color">#a8a8a8</field>
+    </record>
+    <record id="expanded_account_type_style" model="mis.report.style">
+        <field name="name">Expanded Account Type Style</field>
+        <field name="dp_inherit" eval="False"/>
+        <field name="dp">2</field>
+        <field name="prefix_inherit" eval="False"/>
+        <field name="prefix">$</field>
+        <field name="indent_level_inherit" eval="False"/>
+        <field name="indent_level">3</field>
+        <field name="font_weight_inherit" eval="False"/>
+        <field name="font_size_inherit" eval="False"/>
+        <field name="font_size">small</field>
+        <field name="color_inherit" eval="True"/>
+        <field name="background_color_inherit" eval="True"/>
+    </record>
+</odoo>

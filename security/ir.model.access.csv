@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tx_mis_templates_and_improvements_tx_mis_templates_and_improvements,tx_mis_templates_and_improvements.tx_mis_templates_and_improvements,model_tx_mis_templates_and_improvements_tx_mis_templates_and_improvements,base.group_user,1,1,1,1

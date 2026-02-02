@@ -1,0 +1,30 @@
+<odoo>
+    <!--record model="ir.actions.server" id="balance_sheet_mis_report_action">
+        <field name="name">Balance Sheet(MIS Reporting)</field>
+        <field name="model_id" ref="model_mis_report_instance"/>
+        <field name="binding_model_id" ref="model_mis_report_instance"/>
+        <field name="binding_view_types">form</field>
+        <field name="state">code</field>
+        <field name="code">
+action = env['mis.report.instance'].search([('id', '=', env.ref('tx_mis_templates_and_improvements.balance_sheet_report_instance').id)]).preview()
+        </field>
+    </record-->
+
+    <!--record model="ir.actions.act_window" id="balance_sheet_mis_report_window_action">
+        <field name="name">Balance Sheet(MIS Reporting)</field>
+        <field name="res_model">mis.report.instance</field>
+        <field name="res_id" ref='tx_mis_templates_and_improvements.balance_sheet_report_instance'/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="mis_builder.mis_report_instance_result_view_form"/>
+        <field name="target">current</field>
+    </record-->
+    
+    <!--menuitem
+        id="menu_balance_sheet_mis_report"
+        name="Balance Sheet(MIS Reporting)"
+        parent="mis_builder.mis_report_finance_menu"
+        groups="account.group_account_manager"
+        action="tx_mis_templates_and_improvements.balance_sheet_mis_report_action"
+        sequence="30"
+    /-->
+</odoo>

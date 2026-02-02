@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="accounting_pdf_reports.menu_finance_legal_statement"
+              active="False"/>
+
+    <menuitem id="accounting_pdf_reports.menu_finance_partner_reports"
+              active="False"/>
+
+    <menuitem id="accounting_pdf_reports.menu_finance_audit_reports"
+              active="False"/>
+
+    <menuitem id="om_account_daily_reports.menu_finance_daily_reports"
+              active="False"/>
+
+</odoo>
